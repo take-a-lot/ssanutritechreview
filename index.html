@@ -40,7 +40,7 @@
       --bg: #ffffff;
 
       --blue: #0b6ecb;
-      --green: #2e9e3f;         /* add to cart */
+      --green: #27ae60;         /* add to cart - xmas green */
       --danger: #e0454f;        /* contorno do botão esquerdo (vermelho/coração) */
 
       --ink: #0d0d0d;           /* preto premium */
@@ -181,18 +181,24 @@
     }
 
     .badge-bn{
-      background: #111;
+      background: linear-gradient(135deg, #c0392b, #e74c3c);
+      border: 2px solid #fff;
+      box-shadow: 0 2px 8px rgba(192,57,43,.4);
     }
     .badge-bn .bn-top{
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 900;
       letter-spacing: .3px;
     }
     .badge-bn .bn-bottom{
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: .2px;
       margin-top: 1px;
+    }
+    .badge-bn .bn-icon{
+      font-size: 16px;
+      line-height: 1;
     }
 
     .badge-off{
@@ -1495,7 +1501,7 @@
 
 /* ===== COUNTDOWN URGENCY TIMER ===== */
 .countdown-bar{
-  background: linear-gradient(90deg, #0b79bf, #0a5e96);
+  background: linear-gradient(90deg, #c0392b, #a93226, #c0392b);
   color: #fff;
   padding: 10px 12px;
   display: flex;
@@ -1508,6 +1514,39 @@
 .countdown-bar .fire-ico{
   font-size: 16px;
   animation: pulse-fire 1s ease-in-out infinite;
+}
+
+/* ===== SNOWFALL ===== */
+.snowfall{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+.snowflake{
+  position: absolute;
+  top: -10px;
+  color: #fff;
+  font-size: 14px;
+  opacity: .7;
+  animation: snowfall linear infinite;
+  text-shadow: 0 0 3px rgba(0,0,0,.15);
+}
+@keyframes snowfall{
+  0%{ transform: translateX(0) rotate(0deg); }
+  25%{ transform: translateX(15px) rotate(90deg); }
+  50%{ transform: translateX(-10px) rotate(180deg); }
+  75%{ transform: translateX(20px) rotate(270deg); }
+  100%{ transform: translateY(100vh) rotate(360deg); }
+}
+
+/* ===== XMAS TOPBAR ACCENT ===== */
+.topbar{
+  border-bottom: 2px solid #c0392b !important;
 }
 .countdown-timer{
   display: flex;
@@ -1760,8 +1799,8 @@
 
 <!-- COUNTDOWN URGENCY -->
 <div class="countdown-bar">
-  <span class="fire-ico">🔥</span>
-  <span>Deal ends today!</span>
+  <span class="fire-ico">🎅</span>
+  <span>Christmas Sale ends today!</span>
   <div class="countdown-timer">
     <span class="cd-block" id="cdH">00</span>
     <span class="cd-sep">:</span>
@@ -1779,8 +1818,9 @@
 
         <div class="badge-stack" aria-label="Promotion badges">
           <div class="badge-bn">
-            <span class="bn-top">Black</span>
-            <span class="bn-bottom">November</span>
+            <span class="bn-icon">🎄</span>
+            <span class="bn-top">Xmas</span>
+            <span class="bn-bottom">Sale</span>
           </div>
           <div class="badge-off">
             <span class="off-num">74%</span>
@@ -2681,6 +2721,26 @@ selectOffer(0);
   }
   tick();
   setInterval(tick, 1000);
+})();
+</script>
+
+<!-- SNOWFALL -->
+<div class="snowfall" id="snowfall"></div>
+<script>
+(function(){
+  var sf = document.getElementById('snowfall');
+  var flakes = ['❄','❅','❆','✦'];
+  for(var i = 0; i < 25; i++){
+    var s = document.createElement('span');
+    s.className = 'snowflake';
+    s.textContent = flakes[Math.floor(Math.random()*flakes.length)];
+    s.style.left = Math.random()*100 + '%';
+    s.style.fontSize = (8 + Math.random()*12) + 'px';
+    s.style.opacity = (0.3 + Math.random()*0.5);
+    s.style.animationDuration = (5 + Math.random()*10) + 's';
+    s.style.animationDelay = Math.random()*8 + 's';
+    sf.appendChild(s);
+  }
 })();
 </script>
 
